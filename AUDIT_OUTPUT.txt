@@ -1,8 +1,8 @@
-def RobustSensitivity.walsh : {n : ℕ} → Finset (Fin n) → (Fin n → ZMod 2) → ℝ :=
+@[expose] def RobustSensitivity.walsh : {n : ℕ} → Finset (Fin n) → (Fin n → ZMod 2) → ℝ :=
 fun {n} S x => (-1) ^ ∑ i ∈ S, (x i).val
-def RobustSensitivity.walshCoeff : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → Finset (Fin n) → ℝ :=
+@[expose] def RobustSensitivity.walshCoeff : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → Finset (Fin n) → ℝ :=
 fun {n} f S => Finset.univ.expect fun x => f x * RobustSensitivity.walsh S x
-def RobustSensitivity.sensitivity : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → (Fin n → ZMod 2) → ℕ :=
+@[expose] def RobustSensitivity.sensitivity : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → (Fin n → ZMod 2) → ℕ :=
 fun {n} f x => {i | f (x + Pi.single i 1) ≠ f x}.card
 @RobustSensitivity.robust_sensitivity : ∀ {n d : ℕ},
   1 ≤ d →

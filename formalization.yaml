@@ -1,0 +1,133 @@
+version: "v0.4"
+
+project:
+  name: "An exponential bound for robust sensitivity"
+  description: >-
+    For a Boolean function on the n-dimensional cube, sample a set S of coordinates
+    with probability equal to the square of its normalized Walsh coefficient.
+    For every integer d ≥ 1, the expected number of d-element subsets of S is at
+    most 2^(−d) binom(2d,d) times the d-th moment of pointwise sensitivity under
+    uniform input. This gives a bound of 2^d times that moment and proves the
+    exponential estimate conjectured by Lovett, Tal and Zhang.
+  authors: ["David Turturean"]
+  responsible_maintainers: ["David Turturean"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["06E30"]
+
+sources:
+  - title: "An exponential bound for robust sensitivity"
+    type: "paper"
+    id: "hexagon:2612.02501v1"
+    location: "https://hexagonmath.org/abs/2612.02501v1"
+    relationship: "formalizes"
+    license: "CC-BY-SA-4.0"
+    contributors:
+      - name: "David Turturean"
+        role: "Responsible for the paper"
+    note: >-
+      Theorem 1.1 supplies the statement. Hexagon records no human author claim.
+      The paper credits GPT-6.3-Astra with the theorem and its proof and Claude
+      Fable 5.2 with the text.
+  - title: "Robust sensitivity"
+    type: "preprint"
+    authors: ["S. Lovett", "A. Tal", "J. Zhang"]
+    id: "ECCC TR16-161, Revision 1, January 2017"
+    location: "https://eccc.weizmann.ac.il/report/2016/161/"
+    relationship: "background"
+    note: "Conjecture 6.1 asks for an exponential constant in Theorem 1.4."
+  - title: "Optimal constants in Khintchine type inequalities for fermions, Rademachers and q-Gaussian operators"
+    type: "article"
+    authors: ["A. Buchholz"]
+    id: "doi:10.4064/ba53-3-9"
+    location: "https://doi.org/10.4064/ba53-3-9"
+    relationship: "background"
+    note: >-
+      Section 4 of the Hexagon paper invokes Theorem 5. The Lean proof derives
+      the needed bound directly for the matrices in the cube argument.
+
+status:
+  scope: >-
+    Both inequalities of Theorem 1.1 hold for all natural n and all integers
+    d ≥ 1. For d > n the left side vanishes, covering n = 0 as well. The
+    formalization does not prove the general matrix inequality in Theorem 4.1
+    or pursue the further consequences discussed in the introduction.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "RobustSensitivity.robust_sensitivity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Fable 5.2"]
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0 on a remote build machine. The agent
+        developed the proofs and ran a fresh build and axiom audit.
+      prompting_notes: >-
+        The work split into subcube averaging, the face bound, a matrix pairing
+        estimate, and a count of words in which each letter occurs evenly.
+        The proof tasks used fixed statements and the three standard axioms.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: "Preparation of the Comparator layout and registry metadata."
+  notes: >-
+    David Turturean coordinated the project. Claude Fable 5.2 produced the
+    Lean formalization. The Hexagon source records the model credits for the
+    mathematical discovery and the paper.
+
+fidelity:
+  divergences: >-
+    The Lean proof follows Sections 2 and 3. In Section 4, every closed cube
+    walk uses each coordinate an even number of times. The sensitivity matrices
+    have nonnegative entries. The proof uses these facts and a Cauchy–Schwarz
+    reflection argument to bound the trace sum over even words directly,
+    bypassing the paper's random signs. This changes the proof of Proposition
+    4.2 without adding any hypotheses to Theorem 1.1.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original project reports a comparison of the statement with Section 1.
+    Its examples check the full parity function. A clean build and an axiom
+    audit passed for the original development, checking 15 declarations
+    including the main result. The same 15 checks passed after converting to
+    Lean modules. Comparator accepted the solution in Lean and NanoDa on a
+    remote build host without sandboxing. A separate con-ron run accepted
+    the exported declarations. No human peer review is claimed.
+
+alignment:
+  namespace: "RobustSensitivity"
+  statements:
+    - source: "Hexagon 2612.02501v1, Theorem 1.1"
+      lean: "RobustSensitivity.robust_sensitivity"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The cube consists of maps from Fin n to ZMod 2. A pointwise hypothesis
+        restricts the real-valued function to 1 and −1. Sensitivity counts the
+        coordinates whose flip changes the value. The Fourier expectation is
+        the sum over all subsets S of the squared normalized Walsh coefficient
+        times binom(|S|,d). Parseval gives total weight one. The two bounds
+        appear as a conjunction with the same middle expression.
+    - source: "Hexagon 2612.02501v1, Proposition 4.2"
+      lean: "RobustSensitivity.trace_pow_le"
+      module: "RobustSensitivity.Walks"
+      status: "proved"
+      note: "Both sides are scaled by 2^n. The proof uses the even-word bound."
+    - source: "Hexagon 2612.02501v1, Theorem 4.1"
+      lean: "RobustSensitivity.sum_even_words_le"
+      module: "RobustSensitivity.EvenWords"
+      status: "adapted"
+      note: >-
+        This proves a substitute for the application with nonnegative traces.
+        The full random-sign inequality remains outside the formalization.
+
+acknowledgements: "The formalization uses Lean 4 and Mathlib."

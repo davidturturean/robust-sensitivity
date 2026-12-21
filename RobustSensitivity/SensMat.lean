@@ -1,5 +1,9 @@
-import Mathlib
-import RobustSensitivity.Cube
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+
+@[expose] public section
 
 /-!
 # The adjacency matrices of the sensitive edges

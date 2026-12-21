@@ -1,4 +1,6 @@
-import RobustSensitivity
+module
+
+public import RobustSensitivity
 
 /-!
 # Audit

@@ -1,6 +1,10 @@
-import Mathlib
-import RobustSensitivity.SensMat
-import RobustSensitivity.EvenWords
+module
+
+public import Mathlib
+public import RobustSensitivity.SensMat
+public import RobustSensitivity.EvenWords
+
+@[expose] public section
 
 /-!
 # Section 4 of the paper: the number of closed walks in the sensitivity graph

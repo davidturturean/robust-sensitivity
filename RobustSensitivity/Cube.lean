@@ -1,7 +1,11 @@
-import Mathlib
-import RobustSensitivity.Defs
-import RobustSensitivity.Mono
-import RobustSensitivity.Words
+module
+
+public import Mathlib
+public import RobustSensitivity.Defs
+public import RobustSensitivity.Mono
+public import RobustSensitivity.Words
+
+@[expose] public section
 
 /-!
 # The cube: signs, flips, sensitive edges and walks

@@ -1,6 +1,6 @@
 name = "RobustSensitivity"
 version = "0.1.0"
-defaultTargets = ["RobustSensitivity"]
+defaultTargets = ["RobustSensitivity", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,11 @@ rev = "v4.35.0"
 
 [[lean_lib]]
 name = "RobustSensitivity"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

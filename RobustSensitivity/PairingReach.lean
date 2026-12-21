@@ -1,6 +1,10 @@
-import Mathlib
-import RobustSensitivity.PairingReflect
-import RobustSensitivity.PairingRot
+module
+
+public import Mathlib
+public import RobustSensitivity.PairingReflect
+public import RobustSensitivity.PairingRot
+
+@[expose] public section
 
 /-!
 # Reaching the adjacent pairing

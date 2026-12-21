@@ -1,8 +1,12 @@
-import Mathlib
-import RobustSensitivity.Cube
-import RobustSensitivity.SensMat
-import RobustSensitivity.Face
-import RobustSensitivity.Fourier
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+public import RobustSensitivity.SensMat
+public import RobustSensitivity.Face
+public import RobustSensitivity.Fourier
+
+@[expose] public section
 
 /-!
 # Section 3 of the paper: averaging over the subcubes

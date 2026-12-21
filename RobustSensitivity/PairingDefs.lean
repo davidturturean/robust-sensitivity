@@ -1,5 +1,9 @@
-import Mathlib
-import RobustSensitivity.Words
+module
+
+public import Mathlib
+public import RobustSensitivity.Words
+
+@[expose] public section
 
 /-!
 # Pairings of the positions of a word, and the sums attached to them

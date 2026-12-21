@@ -1,6 +1,10 @@
-import Mathlib
-import RobustSensitivity.Cube
-import RobustSensitivity.Clifford
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+public import RobustSensitivity.Clifford
+
+@[expose] public section
 
 /-!
 # Section 2 of the paper: closed walks on the sensitive edges of a cube

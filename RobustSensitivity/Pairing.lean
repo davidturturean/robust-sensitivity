@@ -1,8 +1,12 @@
-import Mathlib
-import RobustSensitivity.PairingDefs
-import RobustSensitivity.PairingReflect
-import RobustSensitivity.PairingRot
-import RobustSensitivity.PairingReach
+module
+
+public import Mathlib
+public import RobustSensitivity.PairingDefs
+public import RobustSensitivity.PairingReflect
+public import RobustSensitivity.PairingRot
+public import RobustSensitivity.PairingReach
+
+@[expose] public section
 
 /-!
 # The pairing inequality

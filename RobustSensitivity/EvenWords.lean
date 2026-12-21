@@ -1,7 +1,11 @@
-import Mathlib
-import RobustSensitivity.Cube
-import RobustSensitivity.PairingDefs
-import RobustSensitivity.Pairing
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+public import RobustSensitivity.PairingDefs
+public import RobustSensitivity.Pairing
+
+@[expose] public section
 
 /-!
 # The sum over even words

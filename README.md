@@ -10,11 +10,19 @@ With [elan](https://github.com/leanprover/elan) installed, run the following com
 
 ```sh
 lake exe cache get
-lake build RobustSensitivity
+lake build
 lake env lean Audit.lean
 ```
 
-[Audit.lean](Audit.lean) prints the definitions and statements and rejects any of the 15 checked results that use axioms outside `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](AUDIT_OUTPUT.txt) and [source checksums](SOURCES.sha256) from the clean build.
+[Audit.lean](Audit.lean) prints the definitions and statements and rejects any of the 15 checked results that use axioms outside `propext`, `Classical.choice` and `Quot.sound`. See the [audit output](AUDIT_OUTPUT.txt) and [source checksums](SOURCES.sha256) for the module build.
+
+## Comparator
+
+[Challenge.lean](Challenge.lean) defines the three quantities and states Theorem 1.1.
+Its one deliberate placeholder is the question for Comparator. [Solution.lean](Solution.lean)
+proves the theorem without placeholders. The definitions and the proof are also
+part of the build in [RobustSensitivity](RobustSensitivity). The formalization uses
+the standard three Lean axioms. The Comparator configuration is [comparator.json](comparator.json).
 
 ## Theorem 1.1
 
@@ -49,3 +57,7 @@ For Proposition 4.2 the paper cites Buchholz's inequality. The Lean proof establ
 ## Provenance
 
 David Turturean coordinated the project. Claude Fable 5.2 generated the Lean formalization. The paper discloses how GPT-6.3-Astra and Claude Fable 5.2 contributed to the mathematical result and manuscript.
+
+## License
+
+The Lean project is released under the [Apache License 2.0](LICENSE). The paper on Hexagon retains its CC BY-SA 4.0 license.

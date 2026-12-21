@@ -1,5 +1,9 @@
-import Mathlib
-import RobustSensitivity.Cube
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+
+@[expose] public section
 
 /-!
 # A check of the definitions on the parity functions

@@ -1,5 +1,9 @@
-import Mathlib
-import RobustSensitivity.PairingDefs
+module
+
+public import Mathlib
+public import RobustSensitivity.PairingDefs
+
+@[expose] public section
 
 /-!
 # The reflection inequality for pairings

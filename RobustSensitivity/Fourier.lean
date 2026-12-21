@@ -1,5 +1,9 @@
-import Mathlib
-import RobustSensitivity.Cube
+module
+
+public import Mathlib
+public import RobustSensitivity.Cube
+
+@[expose] public section
 
 /-!
 # Fourier coefficients on the cube: characters, Parseval's identity, restriction to subcubes
