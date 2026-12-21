@@ -1,0 +1,95 @@
+def RobustSensitivity.walsh : {n : ℕ} → Finset (Fin n) → (Fin n → ZMod 2) → ℝ :=
+fun {n} S x => (-1) ^ ∑ i ∈ S, (x i).val
+def RobustSensitivity.walshCoeff : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → Finset (Fin n) → ℝ :=
+fun {n} f S => Finset.univ.expect fun x => f x * RobustSensitivity.walsh S x
+def RobustSensitivity.sensitivity : {n : ℕ} → ((Fin n → ZMod 2) → ℝ) → (Fin n → ZMod 2) → ℕ :=
+fun {n} f x => {i | f (x + Pi.single i 1) ≠ f x}.card
+@RobustSensitivity.robust_sensitivity : ∀ {n d : ℕ},
+  1 ≤ d →
+    ∀ (f : (Fin n → ZMod 2) → ℝ),
+      (∀ (x : Fin n → ZMod 2), f x = 1 ∨ f x = -1) →
+        (∑ S, RobustSensitivity.walshCoeff f S ^ 2 * ↑(S.card.choose d) ≤
+            ↑((2 * d).choose d) / 2 ^ d * Finset.univ.expect fun x => ↑(RobustSensitivity.sensitivity f x) ^ d) ∧
+          (↑((2 * d).choose d) / 2 ^ d * Finset.univ.expect fun x => ↑(RobustSensitivity.sensitivity f x) ^ d) ≤
+            2 ^ d * Finset.univ.expect fun x => ↑(RobustSensitivity.sensitivity f x) ^ d
+'RobustSensitivity.robust_sensitivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.sum_sq_walshCoeff_eq_one : ∀ {n : ℕ} (f : (Fin n → ZMod 2) → ℝ),
+  (∀ (x : Fin n → ZMod 2), f x = 1 ∨ f x = -1) → ∑ S, RobustSensitivity.walshCoeff f S ^ 2 = 1
+'RobustSensitivity.sum_sq_walshCoeff_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.sum_sq_walshCoeff : ∀ {n : ℕ} (h : (Fin n → ZMod 2) → ℝ),
+  ∑ S, RobustSensitivity.walshCoeff h S ^ 2 = Finset.univ.expect fun x => h x ^ 2
+'RobustSensitivity.sum_sq_walshCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.gam_mul_self : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι]
+  (i : ι), RobustSensitivity.gam i * RobustSensitivity.gam i = 1
+'RobustSensitivity.gam_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.gam_anticomm : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι]
+  {i k : ι},
+  i ≠ k → RobustSensitivity.gam i * RobustSensitivity.gam k = -(RobustSensitivity.gam k * RobustSensitivity.gam i)
+'RobustSensitivity.gam_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.Amat_mul_self : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [inst_2 : LinearOrder ι]
+  (z : ι → ℝ), RobustSensitivity.Amat z * RobustSensitivity.Amat z = (∑ i, z i ^ 2) • 1
+'RobustSensitivity.Amat_mul_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.trace_Gam_mul_B_pow : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : LinearOrder ι] {g : (ι → ZMod 2) → ℝ},
+  (∀ (u : ι → ZMod 2), g u = 1 ∨ g u = -1) →
+    ∀ (z : ι → ℝ) (e : ℕ),
+      (RobustSensitivity.Gam g * RobustSensitivity.Bmat g z ^ (e + e)).trace =
+        (∑ i, z i ^ 2) ^ e * (RobustSensitivity.Gam g).trace
+'RobustSensitivity.trace_Gam_mul_B_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.face_bound : ∀ {ι : Type u_1} [inst : Fintype ι] [inst_1 : DecidableEq ι] [LinearOrder ι]
+  (g : (ι → ZMod 2) → ℝ),
+  (∀ (u : ι → ZMod 2), g u = 1 ∨ g u = -1) →
+    ∀ {d : ℕ},
+      Fintype.card ι = d →
+        ↑d.factorial * |∑ u, g u * ∏ i, RobustSensitivity.sg (u i)| ≤ ↑(RobustSensitivity.twofoldWalks g d)
+'RobustSensitivity.face_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.expect_subAvg_sq : ∀ {n : ℕ} (f : (Fin n → ZMod 2) → ℝ) (U : Finset (Fin n)),
+  (Finset.univ.expect fun x => RobustSensitivity.subAvg f U x ^ 2) =
+    ∑ S with U ⊆ S, RobustSensitivity.walshCoeff f S ^ 2
+'RobustSensitivity.expect_subAvg_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.factorial_mul_binomMoment_le : ∀ {n : ℕ} (f : (Fin n → ZMod 2) → ℝ),
+  (∀ (x : Fin n → ZMod 2), f x = 1 ∨ f x = -1) →
+    ∀ {d : ℕ},
+      1 ≤ d →
+        ↑d.factorial * ∑ S, RobustSensitivity.walshCoeff f S ^ 2 * ↑(S.card.choose d) ≤
+          ((∑ i, RobustSensitivity.sensMat f i) ^ (d + d)).trace / 2 ^ n
+'RobustSensitivity.factorial_mul_binomMoment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.pairSum_le : ∀ {ι : Type u_1} {m : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype m] [inst_3 : DecidableEq m] (A : ι → Matrix m m ℝ),
+  (∀ (i : ι), (A i).transpose = A i) →
+    ∀ (d : ℕ) (σ : Fin (d + d) → Fin (d + d)),
+      RobustSensitivity.IsPairing σ → RobustSensitivity.pairSum A σ ≤ ((∑ i, A i ^ 2) ^ d).trace
+'RobustSensitivity.pairSum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.sum_even_words_le : ∀ {ι : Type u_1} {m : Type u_2} [inst : Fintype ι] [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype m] [inst_3 : DecidableEq m] (A : ι → Matrix m m ℝ),
+  (∀ (i : ι), (A i).transpose = A i) →
+    ∀ (d : ℕ),
+      (∀ (w : Fin (d + d) → ι), 0 ≤ (RobustSensitivity.wprod A w).trace) →
+        (∑ w, if RobustSensitivity.IsEvenWord w then (RobustSensitivity.wprod A w).trace else 0) ≤
+          ↑(2 * d - 1).doubleFactorial * ((∑ i, A i ^ 2) ^ d).trace
+'RobustSensitivity.sum_even_words_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.trace_pow_le : ∀ {n : ℕ} (f : (Fin n → ZMod 2) → ℝ) (d : ℕ),
+  ((∑ i, RobustSensitivity.sensMat f i) ^ (d + d)).trace ≤
+    ↑(2 * d - 1).doubleFactorial * ∑ x, ↑(RobustSensitivity.sensitivity f x) ^ d
+'RobustSensitivity.trace_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.walshCoeff_walsh_self : ∀ {n : ℕ} (S : Finset (Fin n)),
+  RobustSensitivity.walshCoeff (RobustSensitivity.walsh S) S = 1
+'RobustSensitivity.walshCoeff_walsh_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RobustSensitivity.sensitivity_walsh_univ : ∀ {n : ℕ} (x : Fin n → ZMod 2),
+  RobustSensitivity.sensitivity (RobustSensitivity.walsh Finset.univ) x = n
+'RobustSensitivity.sensitivity_walsh_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.robust_sensitivity: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.sum_sq_walshCoeff_eq_one: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.sum_sq_walshCoeff: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.gam_mul_self: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.gam_anticomm: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.Amat_mul_self: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.trace_Gam_mul_B_pow: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.face_bound: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.expect_subAvg_sq: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.factorial_mul_binomMoment_le: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.pairSum_le: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.sum_even_words_le: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.trace_pow_le: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.walshCoeff_walsh_self: [propext, Classical.choice, Quot.sound]
+OK RobustSensitivity.sensitivity_walsh_univ: [propext, Classical.choice, Quot.sound]
